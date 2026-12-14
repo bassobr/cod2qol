@@ -55,6 +55,8 @@ constexpr uintptr_t cl_viewangles = 0x621584;    // float[2]: pitch, yaw (degree
 constexpr uintptr_t cl_frameMsec = 0x617D90;     // int
 constexpr uintptr_t cl_cgameSensitivity = 0x621564; // float, < 1 while zoomed (ADS/scope)
 constexpr uintptr_t keyNames = 0x59A0E0;         // {const char* name, int keynum}[]
+constexpr uintptr_t CL_GetKeyBindingNames = 0x4CDB30;  // cdecl (cmd, out[2][128]) -> count; first two keys of a command
+constexpr uintptr_t GScr_GetKeyBinding_call = 0x4ECDAA;  // its call in the getKeyBinding() script builtin
 constexpr uintptr_t keyBindings = 0x5D2730;      // keys[k]: 12 bytes, k*12 -> const char* binding (down flag at -4)
 // usercmd_t: +0x0C angles[3] (int16 in int), +0x18 forwardmove (s8), +0x19 rightmove (s8)
 // key numbers: AUX1..AUX16 = 207..222 (used for gamepad buttons)

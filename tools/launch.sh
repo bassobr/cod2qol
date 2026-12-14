@@ -19,5 +19,6 @@ if [[ $device == deck ]]; then
 else
   # Processes started from an SSH session do not appear on the desktop, so we
   # go through a scheduled task that runs in the logged-in user's session.
-  ps "\$a='-applaunch 2630 $ARGS'; \$steam=(Get-ItemProperty 'HKCU:\\Software\\Valve\\Steam').SteamExe; \$t=New-ScheduledTaskAction -Execute \$steam -Argument \$a; Register-ScheduledTask -TaskName cod2qol_launch -Action \$t -Force | Out-Null; Start-ScheduledTask -TaskName cod2qol_launch; 'launched'"
+  # Default task settings only start on AC power: on battery it stays queued.
+  ps "\$a='-applaunch 2630 $ARGS'; \$steam=(Get-ItemProperty 'HKCU:\\Software\\Valve\\Steam').SteamExe; \$t=New-ScheduledTaskAction -Execute \$steam -Argument \$a; \$o=New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries; Register-ScheduledTask -TaskName cod2qol_launch -Action \$t -Settings \$o -Force | Out-Null; Start-ScheduledTask -TaskName cod2qol_launch; 'launched'"
 fi

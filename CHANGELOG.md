@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 - 2026-12-14
+
+- Fix: level hints that ask the script for a key (`getKeyBinding`), such as "Look through your binoculars by pressing
+  ..." in Demolition, named the keyboard key (B) while playing with a controller. With the controller in use they now
+  name its button (e.g. LS / L3); the keyboard key stays the second binding.
+
 ## 1.0.1 - 2026-12-14
 
 - Fix: a crash after *Apply* on the Display or Graphics page (or any `vid_restart`) when the renderer DLL came back at

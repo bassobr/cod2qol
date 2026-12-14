@@ -148,6 +148,12 @@ not emulate keyboard keys, so there is no double input.
 - AMD 890M exposes VSR modes up to 3840x2160; 800x600 is not a native mode there.
 - Frame pacing: 120/144/240 exact, unlimited ~390 fps; jump height (jump_height 39) identical at 60/120/250/333 fps.
 
+## getKeyBinding() in level scripts
+- GScr_GetKeyBinding 0x4ECD60 calls CL_GetKeyBindingNames 0x4CDB30 (cdecl: command, out[2][128] -> count) at 0x4ECDAA;
+  the names come from the controls-menu binding table (first two keys of a command). Scripts take `["key1"]`
+  (demolition binocular_hint, downtown_sniper panzerschreck, duhoc rope). cod2qol redirects only that call: with the
+  pad in use key1 is the pad button's label. The controls menu (0x4CDBF0) keeps the real bindings.
+
 ## Renderer restart and the render thread
 - Sys_SpawnRenderThread 0x44C9E0: CreateThread(0x44C9B0, backend function of the renderer); the handle (0x825A64) is
   never joined or closed, and the thread is started only once: vid_restart unloads gfx_d3d_x86_s.dll and loads it

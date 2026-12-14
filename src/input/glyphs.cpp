@@ -2,6 +2,7 @@
 #include "core/addresses_steam13.h"
 #include "core/engine.h"
 #include "core/game_hooks.h"
+#include "core/hooks.h"
 #include "core/localization.h"
 #include "core/log.h"
 #include "core/settings.h"
@@ -155,5 +156,31 @@ const char* substitute(const char* text) {
     return g_cache.emplace(std::move(key), std::move(out)).first->second.c_str();
 }
 
-void install() { game_hooks::onInitDvars(registerAll); }
+// getKeyBinding() in level scripts: the first two keys bound to a command. Hints like
+// "Sehen Sie mit [&&1] durch Ihr Fernglas" (demolition) take key1, which is the keyboard key
+// when both are bound. With the pad in use, key1 becomes the pad button instead (the
+// keyboard key moves to key2). Only the script builtin's call is redirected; the controls
+// menu shows the real bindings.
+using GetKeyBindingNamesFn = int(__cdecl*)(const char*, char*);
+int __cdecl scriptKeyBindingNames(const char* cmd, char* out) {
+    int n = reinterpret_cast<GetKeyBindingNamesFn>(addr::CL_GetKeyBindingNames)(cmd, out);
+    if (!cmd || gamepad::lastDevice() != gamepad::Device::Gamepad) return n;
+    int aux = padKeyFor(cmd, strlen(cmd));
+    if (!aux) return n;
+    std::string pad = label(aux);
+    if (n >= 1 && !strstr(out, "AUX")) {  // keep the keyboard key as key2
+        memmove(out + 0x80, out, 0x7F);
+        out[0xFF] = 0;
+        n = 2;
+    } else if (n < 1) {
+        n = 1;
+    }
+    snprintf(out, 0x80, "%s", pad.c_str());
+    return n;
+}
+
+void install() {
+    game_hooks::onInitDvars(registerAll);
+    hooks::call(addr::GScr_GetKeyBinding_call, reinterpret_cast<const void*>(&scriptKeyBindingNames));
+}
 } // namespace qol::glyphs
