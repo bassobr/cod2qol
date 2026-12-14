@@ -30,6 +30,12 @@ struct WindowParms {
 };
 
 uintptr_t g_gfxBase = 0;
+// vid_restart keeps the renderer at its address (see pinGfx)
+uintptr_t g_lastBase = 0;
+size_t g_lastSize = 0;
+void* g_guard = nullptr;           // the old range, reserved between unload and reload
+std::vector<void*> g_pins;         // every other place the renderer would fit, during the reload
+void* g_testLowBlock = nullptr;    // test: a low block released by qol_test_regfxbase
 qol::engine::dvar_t* g_autoAspect = nullptr;  // qol_autoAspect
 qol::engine::dvar_t* g_borderless = nullptr;  // qol_borderless
 qol::engine::dvar_t* g_customMode = nullptr;  // qol_customMode ("WxH" or "")
@@ -266,11 +272,68 @@ void onGfxLoaded(const char* name, HMODULE mod) {
     if (g_gfxBase == uintptr_t(mod)) return;  // already hooked (extra reference)
     g_gfxBase = uintptr_t(mod);
     QOL_LOG("gfx dll at %08X", unsigned(g_gfxBase));
+    for (void* p : g_pins) VirtualFree(p, 0, MEM_RELEASE);
+    g_pins.clear();
+    if (g_lastBase) {
+        if (g_gfxBase == g_lastBase) QOL_LOG("renderer reloaded at its address");
+        else QOL_LOG("WARNING: renderer reloaded at another address (%08X -> %08X)", unsigned(g_lastBase),
+                     unsigned(g_gfxBase));
+    }
+    {
+        auto b = reinterpret_cast<uint8_t*>(mod);
+        auto h = reinterpret_cast<IMAGE_NT_HEADERS*>(b + reinterpret_cast<IMAGE_DOS_HEADER*>(b)->e_lfanew);
+        g_lastBase = g_gfxBase;
+        g_lastSize = (h->OptionalHeader.SizeOfImage + 0xFFFF) & ~size_t(0xFFFF);
+    }
     hookGfx();
 }
 
 // vid_restart frees and reloads the renderer, possibly at another base: the hooks
 // are removed while the old image is still mapped, never afterwards.
+// The game starts its render backend thread (r_smp_backend) once and keeps it across
+// vid_restart: it stays inside the backend loop of the renderer DLL. The renderer is unloaded
+// and loaded again, and when it comes back at the same address the thread simply runs on in
+// the new, identical code. If it comes back somewhere else - as soon as a lower free region
+// appeared in between - the thread runs into unmapped memory and the game crashes (also
+// without the mod). So the old address range is kept free after the unload, and right
+// before the reload every other free region the renderer would fit into is reserved for
+// the moment of the load: the loader has no other choice than the old address.
+size_t alignUp(size_t v) { return (v + 0xFFFF) & ~size_t(0xFFFF); }
+void pinGfx() {
+    if (!g_guard) return;
+    VirtualFree(g_guard, 0, MEM_RELEASE);
+    g_guard = nullptr;
+    SYSTEM_INFO si;
+    GetSystemInfo(&si);
+    uintptr_t addr = uintptr_t(si.lpMinimumApplicationAddress), end = uintptr_t(si.lpMaximumApplicationAddress);
+    uintptr_t keepBegin = g_lastBase, keepEnd = g_lastBase + g_lastSize;
+    auto reserve = [](uintptr_t from, uintptr_t to) {
+        from = alignUp(from);
+        if (to <= from) return;
+        if (void* p = VirtualAlloc(reinterpret_cast<void*>(from), to - from, MEM_RESERVE, PAGE_NOACCESS))
+            g_pins.push_back(p);
+    };
+    MEMORY_BASIC_INFORMATION mbi;
+    while (addr < end && VirtualQuery(reinterpret_cast<void*>(addr), &mbi, sizeof(mbi))) {
+        uintptr_t rs = uintptr_t(mbi.BaseAddress), re = rs + mbi.RegionSize;
+        if (mbi.State == MEM_FREE && re - alignUp(rs) >= g_lastSize) {
+            if (rs <= keepBegin && keepEnd <= re) {  // leave exactly the old range free
+                reserve(rs, keepBegin);
+                reserve(keepEnd, re);
+            } else {
+                reserve(rs, re);
+            }
+        }
+        addr = re;
+    }
+    QOL_LOG("renderer reload: old range %08X-%08X kept, %d other regions held", unsigned(keepBegin),
+            unsigned(keepEnd), int(g_pins.size()));
+}
+const char* beforeLoad(const char* name) {
+    if (loader::namesEqual(name, "gfx_d3d_x86_s.dll")) pinGfx();
+    return nullptr;  // never a redirect
+}
+
 void onFree(HMODULE mod, bool before, bool stillLoaded) {
     if (!g_gfxBase || uintptr_t(mod) != g_gfxBase) return;
     if (before) {
@@ -279,6 +342,8 @@ void onFree(HMODULE mod, bool before, bool stillLoaded) {
         hookGfx();  // only a reference was dropped
     } else {
         QOL_LOG("gfx dll unloaded");
+        g_guard = VirtualAlloc(reinterpret_cast<void*>(g_lastBase), g_lastSize, MEM_RESERVE, PAGE_NOACCESS);
+        if (!g_guard) QOL_LOG("WARNING: old renderer range %08X already taken", unsigned(g_lastBase));
         g_gfxBase = 0;
     }
 }
@@ -297,7 +362,14 @@ void registerAll() {
         engine::Com_Printf("qol_autoAspect changed - takes effect after vid_restart\n");
     });
     engine::Cmd_AddCommand("qol_display", cmdDisplay);
-}
+    // test (cod2qol/test_gfxbase.flag): a low block reserved at start is released, so the next
+    // vid_restart finds a lower free region - the situation that moved the renderer before
+    engine::Cmd_AddCommand("qol_test_regfxbase", [] {
+        if (g_testLowBlock) VirtualFree(g_testLowBlock, 0, MEM_RELEASE);
+        engine::Com_Printf("qol_test_regfxbase: low block %p released\n", g_testLowBlock);
+        QOL_LOG("test: low block %p released", g_testLowBlock);
+        g_testLowBlock = nullptr;
+    });}
 } // namespace
 
 void install() {
@@ -307,6 +379,13 @@ void install() {
                   "CreateWindowExA");
     loader::addOnLoad(onGfxLoaded);
     loader::addOnUnload(onFree);
+    loader::addRedirect(beforeLoad);
+    char flag[MAX_PATH];
+    wsprintfA(flag, "%s\\test_gfxbase.flag", log::modDir());
+    if (GetFileAttributesA(flag) != INVALID_FILE_ATTRIBUTES) {
+        g_testLowBlock = VirtualAlloc(nullptr, 0x2000000, MEM_RESERVE, PAGE_NOACCESS);
+        QOL_LOG("test: low block %p reserved", g_testLowBlock);
+    }
     game_hooks::onInitDvars(registerAll);
 }
 } // namespace qol::display

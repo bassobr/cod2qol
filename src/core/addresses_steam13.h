@@ -59,6 +59,9 @@ constexpr uintptr_t keyBindings = 0x5D2730;      // keys[k]: 12 bytes, k*12 -> c
 // usercmd_t: +0x0C angles[3] (int16 in int), +0x18 forwardmove (s8), +0x19 rightmove (s8)
 // key numbers: AUX1..AUX16 = 207..222 (used for gamepad buttons)
 
+// --- render backend thread (r_smp_backend) ---
+constexpr uintptr_t renderThreadHandle = 0x825A64;  // HANDLE from Sys_SpawnRenderThread 0x44C9E0 (thread 0x44C9B0); never closed or joined by the game
+
 // --- files / scripts (menus are patched while loading) ---
 constexpr uintptr_t FS_ReadFile = 0x41D800;       // cdecl int (const char* name, void** buffer), -1 if missing
 constexpr uintptr_t FS_FreeFile = 0x41D8C0;       // cdecl (void* buffer)

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 - 2026-12-14
+
+- Fix: a crash after *Apply* on the Display or Graphics page (or any `vid_restart`) when the renderer DLL came back at
+  another address. The game keeps its render backend thread across a renderer restart and only works when the
+  renderer returns to the same address - without the mod, too. The mod now keeps the renderer at its address.
+- The installers remove `main/zz_cod2qol.iwd` of earlier test builds.
+
 ## 1.0.0 - 2026-12-14
 
 The first public release.

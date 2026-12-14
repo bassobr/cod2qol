@@ -12,6 +12,6 @@ if [[ -f mss32.dll ]] && ! grep -q cod2qol mss32.dll; then
 fi
 [[ -f mss32_orig.dll ]] || { echo "[cod2qol] mss32_orig.dll missing - verify the game files in Steam and run again."; exit 1; }
 cp -f cod2qol/mss32-cod2qol.dll mss32.dll
-# earlier versions shipped main/zz_cod2qol.iwd; the menu is in the DLL now
+# earlier test builds shipped main/zz_cod2qol.iwd; the menu is in the DLL now
 rm -f main/zz_cod2qol.iwd
 echo "[cod2qol] installed - start the game normally (no launch options needed)."

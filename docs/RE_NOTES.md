@@ -148,6 +148,17 @@ not emulate keyboard keys, so there is no double input.
 - AMD 890M exposes VSR modes up to 3840x2160; 800x600 is not a native mode there.
 - Frame pacing: 120/144/240 exact, unlimited ~390 fps; jump height (jump_height 39) identical at 60/120/250/333 fps.
 
+## Renderer restart and the render thread
+- Sys_SpawnRenderThread 0x44C9E0: CreateThread(0x44C9B0, backend function of the renderer); the handle (0x825A64) is
+  never joined or closed, and the thread is started only once: vid_restart unloads gfx_d3d_x86_s.dll and loads it
+  again while the thread stays in the old backend loop. Same address: it runs on in the new, identical code. Another
+  address (a lower free region appeared, e.g. from released D3D memory): it runs into unmapped memory - crash at
+  old base + 0x243D9 / 0x343D9 (also without the mod; ending the thread instead leaves the game without a backend and
+  it hangs).
+- cod2qol keeps the renderer at its address: the old range is reserved after the unload, and right before the reload
+  every other free region the DLL would fit into is reserved for the moment of the load (src/render/display.cpp,
+  pinGfx). Test: cod2qol/test_gfxbase.flag + `qol_test_regfxbase` frees a low block before a vid_restart.
+
 ## Menu files patched at load time
 | Name | Address | Notes |
 |---|---|---|

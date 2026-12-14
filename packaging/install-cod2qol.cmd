@@ -24,7 +24,7 @@ if exist "mss32.dll" (
   )
 )
 copy /y "cod2qol\mss32-cod2qol.dll" "mss32.dll" >nul || goto :fail
-rem earlier versions shipped main\zz_cod2qol.iwd; the menu is in the DLL now
+rem earlier test builds shipped main\zz_cod2qol.iwd; the menu is in the DLL now
 if exist "main\zz_cod2qol.iwd" del /f /q "main\zz_cod2qol.iwd"
 echo [cod2qol] Installed. Start the game normally (Singleplayer).
 echo [cod2qol] Installiert. Spiel normal starten (Einzelspieler).
