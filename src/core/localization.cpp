@@ -63,6 +63,7 @@ extern "C" const char* qol_loc_post(const char* ref, const char* text) {
             return buf;
         }
     }
+    if (const char* pad = qol::glyphs::padText(ref)) return pad;
     if ((!text || !*text) && ref)
         for (const auto& f : kFallback)
             if (strcmp(ref, f[0]) == 0) return qol::loc::get(f[1]);

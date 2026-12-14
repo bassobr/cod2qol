@@ -94,13 +94,16 @@ const char* const kAliases[][2] = {
     {"toggleads", "+qol_ads"}, {"+speed", "+qol_ads"}, {"+toggleads", "+qol_ads"},
     {"+melee", "+melee_breath"}, {"+holdbreath", "+melee_breath"}, {"+breath_sprint", "+melee_breath"},
     {"+reload", "+usereload"}, {"+activate", "+usereload"}, {"gocrouch", "+stance"}, {"togglecrouch", "+stance"},
-    {"lowerstance", "+stance"}, {"goprone", "toggleprone"},
+    {"lowerstance", "+stance"}, {"goprone", "toggleprone"}, {"+moveup", "+gostand"}, {"raisestance", "+gostand"},
 };
 
 const char* binding(int key) { return *reinterpret_cast<const char* const*>(addr::keyBindings + key * 12); }
 
 int padKeyFor(const char* cmd, size_t len) {
     auto match = [](const char* a, const char* b, size_t n) { return a && strlen(a) == n && !_strnicmp(a, b, n); };
+    if (match("+activate", cmd, len))  // USE: name the console's use/reload button when the pad has one
+        for (int aux = 1; aux <= 16; ++aux)
+            if (const char* b = binding(206 + aux); b && !_stricmp(b, "+usereload")) return aux;
     for (int aux = 1; aux <= 16; ++aux)
         if (match(binding(206 + aux), cmd, len)) return aux;
     for (auto& al : kAliases) {
@@ -111,8 +114,35 @@ int padKeyFor(const char* cmd, size_t len) {
     return 0;
 }
 
+// Sticks after the layout option (qol_padSticks, see gamepad.cpp): which one moves
+// forward/back, which strafes, which looks around. "LS + RS" where the two are split.
+int stickLayout() {
+    static dvar_t* s_sticks = nullptr;
+    if (!s_sticks) s_sticks = Dvar_FindVar("qol_padSticks");
+    return s_sticks ? s_sticks->current.integer : 0;
+}
+const char* stickFor(char what) {  // 'f' forward/back, 's' strafe, 'm' move, 'l' look
+    int l = stickLayout();
+    bool fwdRight = l == 1 || l == 3, strafeRight = l == 1 || l == 2;
+    switch (what) {
+    case 'f': return fwdRight ? "RS" : "LS";
+    case 's': return strafeRight ? "RS" : "LS";
+    case 'm': return fwdRight == strafeRight ? (fwdRight ? "RS" : "LS") : "LS + RS";
+    default: return l == 0 ? "RS" : l == 1 ? "LS" : "LS + RS";
+    }
+}
+
+// The pad's name for a command: its button, or the stick for the movement commands.
+std::string padLabel(const char* cmd, size_t len) {
+    if (int aux = padKeyFor(cmd, len)) return label(aux);
+    static const char* const kMove[][2] = {{"+forward", "f"}, {"+back", "f"}, {"+moveleft", "s"}, {"+moveright", "s"}};
+    for (auto& m : kMove)
+        if (strlen(m[0]) == len && !_strnicmp(m[0], cmd, len)) return stickFor(m[1][0]);
+    return {};
+}
+
 uint32_t bindingStamp() {  // changes whenever a pad binding or the label family changes
-    uint32_t h = 2166136261u ^ uint32_t(family()) ^ (uint32_t(gamepad::padType()) << 8);
+    uint32_t h = 2166136261u ^ uint32_t(family()) ^ (uint32_t(gamepad::padType()) << 8) ^ (uint32_t(stickLayout()) << 16);
     for (int aux = 1; aux <= 16; ++aux)
         for (const char* s = binding(206 + aux); s && *s; ++s) h = (h ^ uint8_t(*s)) * 16777619u;
     return h;
@@ -147,8 +177,8 @@ const char* substitute(const char* text) {
         const char* close = open ? strstr(open + 2, "}]") : nullptr;
         if (!open || !close) { out += p; break; }
         out.append(p, open);
-        int aux = padKeyFor(open + 2, size_t(close - open - 2));
-        if (aux) { out += label(aux); changed = true; }
+        std::string pad = padLabel(open + 2, size_t(close - open - 2));
+        if (!pad.empty()) { out += pad; changed = true; }
         else out.append(open, close + 2);
         p = close + 2;
     }
@@ -156,19 +186,23 @@ const char* substitute(const char* text) {
     return g_cache.emplace(std::move(key), std::move(out)).first->second.c_str();
 }
 
-// getKeyBinding() in level scripts: the first two keys bound to a command. Hints like
-// "Sehen Sie mit [&&1] durch Ihr Fernglas" (demolition) take key1, which is the keyboard key
-// when both are bound. With the pad in use, key1 becomes the pad button instead (the
-// keyboard key moves to key2). Only the script builtin's call is redirected; the controls
-// menu shows the real bindings.
+// Two engine paths name the keys of a command, both through CL_GetKeyBindingNames
+// (first two keys of the command):
+//  - getKeyBinding() in level scripts: hints like "Sehen Sie mit [&&1] durch Ihr Fernglas"
+//    (demolition) take key1, the keyboard key when both are bound. With the pad in use, key1
+//    becomes the pad's name for it (button or stick) and the keyboard key moves to key2.
+//  - the HUD prompts of the engine (pick up a weapon, hold breath, mantle; 0x4CDBF0) show
+//    "key1 or key2": with the pad in use, only the pad's name.
 using GetKeyBindingNamesFn = int(__cdecl*)(const char*, char*);
-int __cdecl scriptKeyBindingNames(const char* cmd, char* out) {
+int padBindingNames(const char* cmd, char* out, bool keepKeyboard) {
     int n = reinterpret_cast<GetKeyBindingNamesFn>(addr::CL_GetKeyBindingNames)(cmd, out);
     if (!cmd || gamepad::lastDevice() != gamepad::Device::Gamepad) return n;
-    int aux = padKeyFor(cmd, strlen(cmd));
-    if (!aux) return n;
-    std::string pad = label(aux);
-    if (n >= 1 && !strstr(out, "AUX")) {  // keep the keyboard key as key2
+    std::string pad = padLabel(cmd, strlen(cmd));
+    if (pad.empty()) return n;
+    if (!keepKeyboard) {
+        out[0x80] = 0;
+        n = 1;
+    } else if (n >= 1 && !strstr(out, "AUX")) {
         memmove(out + 0x80, out, 0x7F);
         out[0xFF] = 0;
         n = 2;
@@ -178,9 +212,46 @@ int __cdecl scriptKeyBindingNames(const char* cmd, char* out) {
     snprintf(out, 0x80, "%s", pad.c_str());
     return n;
 }
+int __cdecl scriptKeyBindingNames(const char* cmd, char* out) { return padBindingNames(cmd, out, true); }
+int __cdecl hudKeyBindingNames(const char* cmd, char* out) { return padBindingNames(cmd, out, false); }
 
 void install() {
     game_hooks::onInitDvars(registerAll);
     hooks::call(addr::GScr_GetKeyBinding_call, reinterpret_cast<const void*>(&scriptKeyBindingNames));
+    hooks::call(addr::CL_GetKeyBindingLocalized_call, reinterpret_cast<const void*>(&hudKeyBindingNames));
+}
+
+const char* padText(const char* ref) {
+    if (!ref || gamepad::lastDevice() != gamepad::Device::Gamepad || strncmp(ref, "MOSCOW_PLATFORM_", 16) != 0)
+        return nullptr;
+    // Moscow tutorial texts that name the mouse or WASD (no command placeholder to replace)
+    static const struct { const char* ref; const char* ours; char stick; } kTexts[] = {
+        {"USE_TO_MOVE", "COD2QOL_HINT_MOVE", 'm'},         {"USE_TO_LOOK_AROUND", "COD2QOL_HINT_LOOK", 'l'},
+        {"MOVE_FORWARD", "COD2QOL_HINT_MOVE_FORWARD", 'f'}, {"MOVE_BACKWARD", "COD2QOL_HINT_MOVE_BACKWARD", 'f'},
+        {"MOVE_LEFT", "COD2QOL_HINT_MOVE_LEFT", 's'},       {"MOVE_RIGHT", "COD2QOL_HINT_MOVE_RIGHT", 's'},
+        {"TOGGLE_ADS", "COD2QOL_HINT_HOLD_ADS", 'a'},
+    };
+    for (auto& t : kTexts) {
+        if (strcmp(ref + 16, t.ref) != 0) continue;
+        std::string arg;
+        if (t.stick == 'a') {  // "press again to stop": only true when LT toggles
+            static dvar_t* s_hold = nullptr;
+            if (!s_hold) s_hold = Dvar_FindVar("qol_padHoldAds");
+            if (s_hold && !s_hold->current.enabled) return nullptr;
+            arg = padLabel("+qol_ads", 8);
+            if (arg.empty()) return nullptr;
+        } else {
+            arg = stickFor(t.stick);
+        }
+        const char* fmt = loc::get(t.ours);
+        if (!fmt) return nullptr;
+        char buf[256];
+        snprintf(buf, sizeof(buf), fmt, arg.c_str());
+        std::string key = std::to_string(bindingStamp()) + "|" + t.ours;
+        auto it = g_cache.find(key);
+        if (it == g_cache.end()) it = g_cache.emplace(std::move(key), buf).first;
+        return it->second.c_str();
+    }
+    return nullptr;
 }
 } // namespace qol::glyphs

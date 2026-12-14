@@ -148,11 +148,20 @@ not emulate keyboard keys, so there is no double input.
 - AMD 890M exposes VSR modes up to 3840x2160; 800x600 is not a native mode there.
 - Frame pacing: 120/144/240 exact, unlimited ~390 fps; jump height (jump_height 39) identical at 60/120/250/333 fps.
 
-## getKeyBinding() in level scripts
-- GScr_GetKeyBinding 0x4ECD60 calls CL_GetKeyBindingNames 0x4CDB30 (cdecl: command, out[2][128] -> count) at 0x4ECDAA;
-  the names come from the controls-menu binding table (first two keys of a command). Scripts take `["key1"]`
-  (demolition binocular_hint, downtown_sniper panzerschreck, duhoc rope). cod2qol redirects only that call: with the
-  pad in use key1 is the pad button's label. The controls menu (0x4CDBF0) keeps the real bindings.
+## Key names in hints
+- CL_GetKeyBindingNames 0x4CDB30 (cdecl: command, out[2][128] -> count): the first two keys of a command, from the
+  controls-menu binding table. Two callers:
+  - GScr_GetKeyBinding 0x4ECD60 (script `getKeyBinding()`, call at 0x4ECDAA). Scripts take `["key1"]` (demolition and
+    decoytown/libya binoculars, rhine, toujane_ride, duhoc rope/thermite, downtown_sniper) or test `["count"]` to pick
+    a text variant (moscow_str, hill400_defend_str).
+  - 0x4CDBF0 (usercall ECX = command, ESI = out[256], call at 0x4CDBFE): "key1 KEY_OR key2" for the engine's HUD
+    prompts (PLATFORM_PICKUPNEWWEAPON, PLATFORM_HOLD_BREATH, PLATFORM_MANTLE, use prompts; callers 0x4A3769..0x4AA009).
+- cod2qol redirects both calls: with the pad in use the script gets the pad name as key1 (keyboard key as key2), the HUD
+  only the pad name. Movement commands (+forward/+back/+moveleft/+moveright) are named by their stick (qol_padSticks).
+- Texts without a command placeholder (moscow: USE_TO_LOOK_AROUND "[MOUSE]", USE_TO_MOVE / MOVE_* with WASD,
+  TOGGLE_ADS when LT holds) are replaced by cod2qol texts while the pad is in use (glyphs::padText).
+- Not changed: `weaponslot grenade` (_load.gsc, CoD 1 leftover), `cycleoffhand` (moscow SWITCH_GRENADES, unbound in the
+  default keyboard config as well), multiplayer strings.
 
 ## Renderer restart and the render thread
 - Sys_SpawnRenderThread 0x44C9E0: CreateThread(0x44C9B0, backend function of the renderer); the handle (0x825A64) is

@@ -9,4 +9,5 @@ namespace qol::glyphs {
 void install();
 const char* auxKeyName(int aux);           // aux = 1..16
 const char* substitute(const char* text);  // returns text itself when nothing changes
+const char* padText(const char* ref);      // a controller version of a tutorial text, or nullptr
 }

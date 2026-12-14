@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.3 - 2026-12-14
+
+- Controller prompts in more hints:
+  - the engine's own prompts (pick up a weapon, hold breath, climb over, use) named "keyboard key or pad button" -
+    now only the pad button, e.g. "USE [X]"; grenades named mouse and keyboard only
+  - level-script hints for movement (rope climbing in Pointe du Hoc, tutorials) name the stick
+  - the Moscow tutorial's look and move hints ("[MOUSE]", WASD) and the aim hint ("press again to stop" while LT is
+    held) have controller versions
+  - USE prompts name the use/reload button (X) instead of a second use binding
+
 ## 1.0.2 - 2026-12-14
 
 - Fix: level hints that ask the script for a key (`getKeyBinding`), such as "Look through your binoculars by pressing

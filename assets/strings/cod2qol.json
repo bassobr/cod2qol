@@ -701,5 +701,68 @@
     "spanish": "En gris: lo controla Opciones modernas > Gráficos",
     "polish": "Wyszarzone: ustawia Nowoczesne > Grafika",
     "russian": "Серым: задаётся в «Модернизация > Графика»"
+  },
+  "HINT_MOVE": {
+    "english": "Use [%s] to move around.",
+    "german": "Benutzen Sie [%s], um sich zu bewegen.",
+    "french": "Utilisez [%s] pour vous déplacer.",
+    "italian": "Usa [%s] per muoverti.",
+    "spanish": "Usa [%s] para moverte.",
+    "polish": "Użyj [%s], aby się poruszać.",
+    "russian": "Используйте [%s], чтобы передвигаться."
+  },
+  "HINT_LOOK": {
+    "english": "Use [%s] to turn and look around.",
+    "german": "Benutzen Sie [%s], um sich umzudrehen und umzuschauen.",
+    "french": "Utilisez [%s] pour vous tourner et regarder autour de vous.",
+    "italian": "Usa [%s] per girarti e guardarti intorno.",
+    "spanish": "Usa [%s] para girar y mirar a tu alrededor.",
+    "polish": "Użyj [%s], aby się obracać i rozglądać.",
+    "russian": "Используйте [%s], чтобы поворачиваться и осматриваться."
+  },
+  "HINT_MOVE_FORWARD": {
+    "english": "Push [%s] forward to step forward.",
+    "german": "Drücken Sie [%s] nach vorn, um vorwärts zu laufen.",
+    "french": "Poussez [%s] vers l'avant pour avancer.",
+    "italian": "Spingi [%s] in avanti per avanzare.",
+    "spanish": "Empuja [%s] hacia delante para avanzar.",
+    "polish": "Wychyl [%s] do przodu, aby iść naprzód.",
+    "russian": "Отклоните [%s] вперёд, чтобы идти вперёд."
+  },
+  "HINT_MOVE_BACKWARD": {
+    "english": "Pull [%s] back to step backward.",
+    "german": "Ziehen Sie [%s] zurück, um rückwärts zu laufen.",
+    "french": "Tirez [%s] vers l'arrière pour reculer.",
+    "italian": "Tira [%s] indietro per indietreggiare.",
+    "spanish": "Tira de [%s] hacia atrás para retroceder.",
+    "polish": "Wychyl [%s] do tyłu, aby się cofnąć.",
+    "russian": "Отклоните [%s] назад, чтобы идти назад."
+  },
+  "HINT_MOVE_LEFT": {
+    "english": "Push [%s] left to step to the left.",
+    "german": "Drücken Sie [%s] nach links, um nach links zu laufen.",
+    "french": "Poussez [%s] vers la gauche pour aller à gauche.",
+    "italian": "Spingi [%s] a sinistra per spostarti a sinistra.",
+    "spanish": "Empuja [%s] a la izquierda para moverte a la izquierda.",
+    "polish": "Wychyl [%s] w lewo, aby iść w lewo.",
+    "russian": "Отклоните [%s] влево, чтобы идти влево."
+  },
+  "HINT_MOVE_RIGHT": {
+    "english": "Push [%s] right to step to the right.",
+    "german": "Drücken Sie [%s] nach rechts, um nach rechts zu laufen.",
+    "french": "Poussez [%s] vers la droite pour aller à droite.",
+    "italian": "Spingi [%s] a destra per spostarti a destra.",
+    "spanish": "Empuja [%s] a la derecha para moverte a la derecha.",
+    "polish": "Wychyl [%s] w prawo, aby iść w prawo.",
+    "russian": "Отклоните [%s] вправо, чтобы идти вправо."
+  },
+  "HINT_HOLD_ADS": {
+    "english": "Hold [%s] to aim down the sight.",
+    "german": "Halten Sie [%s] gedrückt, um durch die Zielvorrichtung zu blicken.",
+    "french": "Maintenez [%s] pour viser.",
+    "italian": "Tieni premuto [%s] per mirare.",
+    "spanish": "Mantén [%s] para apuntar.",
+    "polish": "Przytrzymaj [%s], aby celować przez przyrządy.",
+    "russian": "Удерживайте [%s], чтобы прицелиться."
   }
 }
