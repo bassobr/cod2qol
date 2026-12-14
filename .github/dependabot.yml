@@ -1,0 +1,12 @@
+# GitHub Actions (SHA-pinned); regular updates grouped weekly. The libraries (SDL3, MinHook, DSOAL, OpenAL Soft) are git
+# submodules pinned to a commit in third_party/; they are updated by hand.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns:
+          - "*"

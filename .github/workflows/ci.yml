@@ -1,0 +1,49 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  # CI has no game files and never gets any; the mod builds and packages without them. The build is the documented one
+  # (README: "Build from source"): MinGW-w64 (GCC) cross-compiling 32-bit Windows on macOS from Homebrew, the libraries
+  # from the pinned git submodules. Testing needs the game and runs on a device (tools/run_test.sh), not here.
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - name: No game files in the repository
+        run: |
+          if git ls-files | grep -iE '\.(iwd|ff|bik|iwi|xmodel|d3dbsp)$|(^|/)(CoD2SP_s|CoD2MP_s|gfx_d3d(_mp)?_x86_s|mss32)\.(exe|dll)$|(^|/)(options|options_graphics)\.menu$|(^|/)menus\.txt$'; then
+            echo "game files or files derived from the game are tracked" >&2; exit 1
+          fi
+      - name: Toolchain (Homebrew)
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          brew install mingw-w64 ninja cmake
+          i686-w64-mingw32-g++ --version | head -1
+          cmake --version | head -1
+      - name: Libraries (SDL3, OpenAL Soft, DSOAL)
+        run: |
+          bash tools/build_sdl.sh
+          bash tools/build_audio.sh
+      - name: Build the mod
+        run: |
+          python3 -I tools/assets.py build
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=$PWD/cmake/toolchain-i686-mingw.cmake
+          cmake --build build
+      - name: Package and verify (no game files, licences)
+        run: |
+          bash tools/package.sh
+          bash packaging/verify-package.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-zip-unsigned
+          path: dist/cod2qol-v*-win32.zip

@@ -1,0 +1,16 @@
+# Game files are copyrighted: never commit them (reverse-engineering material, extracted menus, dumps).
+re/
+*.iwd
+CoD2SP_s.exe
+mss32_orig.dll
+# Build output and release packages are built artifacts, not sources.
+build/
+build-release/
+dist/
+# Test runs on devices (logs, screenshots) and their SSH targets.
+logs/
+tools/devices.env
+# Local tooling, not project sources.
+.claude/
+.DS_Store
+__pycache__/

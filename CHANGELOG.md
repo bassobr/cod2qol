@@ -1,0 +1,36 @@
+# Changelog
+
+## 1.0.0 - 2026-12-14
+
+The first public release.
+
+- Display: native aspect ratio with Hor+ field of view up to 32:9, every adapter mode plus the desktop resolution and a
+  custom mode (up to 5120x2160), borderless window for non-native modes, FOV slider; survives `vid_restart`.
+- Frame rate: a precise limiter (high-resolution waitable timer) instead of the engine's millisecond sleep - 30 to 240
+  fps exact, unlimited, or the display's refresh rate (gamescope's limits on the Steam Deck); `qol_fpsstats`.
+- Graphics: "Override graphics quality" with the presets Original, High and Maximum (16x anisotropy, 8x MSAA - the
+  renderer's 4x limit raised -, supersampled alpha, up to 32 dynamic lights, full model detail at any distance). The
+  options a preset controls are greyed out and locked in the game's graphics menu; the game keeps writing your own
+  values to its config.
+- Sound: EAX 3 through DSOAL + OpenAL Soft 1.25.2 shipped beside the mod (no system overrides, also under Proton),
+  optional HRTF.
+- Controller (SDL3 3.4.22): buttons as bindable keys (AUX1-16) with the Xbox 360 default layout, analog movement and
+  look, separate aiming sensitivity, hold or toggle aiming, rumble, gyro aiming, the stick layouts (Default, Southpaw,
+  Legacy, Legacy Southpaw) and the Finest Hour button layout of the console versions, button prompts for Xbox,
+  PlayStation, Nintendo and Steam Deck controllers in every hint.
+- Controller-only menus: list boxes, key binding with the pad's own buttons, an on-screen keyboard for profile and save
+  names, dialogs focus their first button, "Press A to start the mission"; the mouse takes over again as soon as it
+  moves.
+- Controller assist (Off / Light / Strong, only while playing with a pad): enemy accuracy, health and grace period,
+  weapon kick, aim slowdown near visible enemies, aim snap when aiming down the sights.
+- Menus: Options > Modern Options in the game's language (English, German, French, Italian, Spanish, Polish and
+  Russian translated). The game's own menu files are patched while they load - none of them is shipped.
+- Comfort: intro videos skipped, settings in `cod2qol/cod2qol.cfg`, log, crash dumps, a build check that leaves other
+  game versions alone.
+- Tested on a Steam Deck OLED (SteamOS, Proton) and a ROG Xbox Ally X (Windows 11).
+
+Known limitations:
+
+- Only the Steam release with patch 1.3 is supported; other builds are detected and left unchanged.
+- The Classic, Lefty and Diver button layouts of the Xbox 360 version are not reproduced: their bindings are not
+  documented anywhere.

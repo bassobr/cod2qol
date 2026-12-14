@@ -1,0 +1,705 @@
+{
+  "_comment": "Source of localizedstrings/cod2qol.str. Menus reference entries as @COD2QOL_<KEY>. Missing languages fall back to english at build time.",
+  "SECTION": {
+    "english": "Modern Options",
+    "german": "Modernisierung",
+    "french": "Options modernes",
+    "italian": "Opzioni moderne",
+    "spanish": "Opciones modernas",
+    "polish": "Opcje nowoczesne",
+    "russian": "Современные настройки"
+  },
+  "DISPLAY": {
+    "english": "Display",
+    "german": "Anzeige",
+    "french": "Affichage",
+    "italian": "Schermo",
+    "spanish": "Pantalla",
+    "polish": "Obraz",
+    "russian": "Экран"
+  },
+  "AUDIO": {
+    "english": "Audio",
+    "german": "Audio",
+    "french": "Audio",
+    "italian": "Audio",
+    "spanish": "Audio",
+    "polish": "Dźwięk",
+    "russian": "Звук"
+  },
+  "CONTROLLER": {
+    "english": "Controller",
+    "german": "Controller",
+    "french": "Manette",
+    "italian": "Controller",
+    "spanish": "Mando",
+    "polish": "Kontroler",
+    "russian": "Геймпад"
+  },
+  "MISC": {
+    "english": "Miscellaneous",
+    "german": "Sonstiges",
+    "french": "Divers",
+    "italian": "Varie",
+    "spanish": "Varios",
+    "polish": "Różne",
+    "russian": "Прочее"
+  },
+  "WIP": {
+    "english": "These settings will be added in a future update.",
+    "german": "Diese Einstellungen folgen in einem späteren Update.",
+    "french": "Ces paramètres seront ajoutés dans une prochaine mise à jour.",
+    "italian": "Queste impostazioni verranno aggiunte in un aggiornamento futuro.",
+    "spanish": "Estos ajustes se añadirán en una futura actualización.",
+    "polish": "Te ustawienia zostaną dodane w przyszłej aktualizacji.",
+    "russian": "Эти настройки появятся в будущем обновлении."
+  },
+  "SHOW_FPS": {
+    "english": "Show FPS",
+    "german": "FPS anzeigen",
+    "french": "Afficher les FPS",
+    "italian": "Mostra FPS",
+    "spanish": "Mostrar FPS",
+    "polish": "Pokaż FPS",
+    "russian": "Показывать FPS"
+  },
+  "DEBUG_LOG": {
+    "english": "Debug log",
+    "german": "Debug-Protokoll",
+    "french": "Journal de débogage",
+    "italian": "Registro di debug",
+    "spanish": "Registro de depuración",
+    "polish": "Dziennik debugowania",
+    "russian": "Журнал отладки"
+  },
+  "VERSION": {
+    "english": "Mod version",
+    "german": "Mod-Version",
+    "french": "Version du mod",
+    "italian": "Versione mod",
+    "spanish": "Versión del mod",
+    "polish": "Wersja moda",
+    "russian": "Версия мода"
+  },
+  "SKIP_INTRO": {
+    "english": "Skip intro videos",
+    "german": "Intro-Videos überspringen",
+    "french": "Passer les vidéos d'intro",
+    "italian": "Salta i video introduttivi",
+    "spanish": "Omitir vídeos de introducción",
+    "polish": "Pomiń filmy wprowadzające",
+    "russian": "Пропуск заставок"
+  },
+  "FOV": {
+    "english": "Field of view",
+    "german": "Sichtfeld (FOV)",
+    "french": "Champ de vision",
+    "italian": "Campo visivo",
+    "spanish": "Campo de visión",
+    "polish": "Pole widzenia",
+    "russian": "Поле зрения"
+  },
+  "NATIVE_ASPECT": {
+    "english": "Native aspect ratio",
+    "german": "Natives Seitenformat",
+    "french": "Format natif",
+    "italian": "Formato nativo",
+    "spanish": "Formato nativo",
+    "polish": "Natywne proporcje",
+    "russian": "Родной формат"
+  },
+  "BORDERLESS": {
+    "english": "Borderless window",
+    "german": "Randloses Fenster",
+    "french": "Fenêtre sans bordure",
+    "italian": "Finestra senza bordi",
+    "spanish": "Ventana sin bordes",
+    "polish": "Okno bez ramki",
+    "russian": "Окно без рамки"
+  },
+  "EXTRA_RES": {
+    "english": "Additional resolution",
+    "german": "Zusätzliche Auflösung",
+    "french": "Résolution supplémentaire",
+    "italian": "Risoluzione aggiuntiva",
+    "spanish": "Resolución adicional",
+    "polish": "Dodatkowa rozdzielczość",
+    "russian": "Доп. разрешение"
+  },
+  "OFF": {
+    "english": "Off",
+    "german": "Aus",
+    "french": "Désactivé",
+    "italian": "No",
+    "spanish": "No",
+    "polish": "Wył.",
+    "russian": "Выкл."
+  },
+  "DISPLAY_HINT": {
+    "english": "Changes apply after 'Apply'.",
+    "german": "Änderungen gelten nach 'Übernehmen'.",
+    "french": "Validez avec 'Appliquer'.",
+    "italian": "Le modifiche valgono dopo 'Applica'.",
+    "spanish": "Los cambios se aplican con 'Aplicar'.",
+    "polish": "Zmiany po 'Zastosuj'.",
+    "russian": "Изменения после «Применить»."
+  },
+  "FPS_LIMIT": {
+    "english": "Frame rate limit",
+    "german": "Bildratenbegrenzung",
+    "french": "Limite d'images/s",
+    "italian": "Limite fotogrammi",
+    "spanish": "Límite de FPS",
+    "polish": "Limit klatek",
+    "russian": "Ограничение FPS"
+  },
+  "FPS_AUTO": {
+    "english": "Auto (refresh rate)",
+    "german": "Auto (Bildwiederholrate)",
+    "french": "Auto (fréquence)",
+    "italian": "Auto (frequenza)",
+    "spanish": "Auto (frecuencia)",
+    "polish": "Auto (odświeżanie)",
+    "russian": "Авто (частота экрана)"
+  },
+  "FPS_UNLIMITED": {
+    "english": "Unlimited",
+    "german": "Unbegrenzt",
+    "french": "Illimité",
+    "italian": "Illimitato",
+    "spanish": "Ilimitado",
+    "polish": "Bez limitu",
+    "russian": "Без ограничения"
+  },
+  "PRECISE_LIMITER": {
+    "english": "Precise frame pacing",
+    "german": "Präzises Frame-Pacing",
+    "french": "Cadence précise",
+    "italian": "Cadenza precisa",
+    "spanish": "Ritmo de fotogramas preciso",
+    "polish": "Precyzyjne tempo klatek",
+    "russian": "Точный темп кадров"
+  },
+  "VSYNC": {
+    "english": "VSync",
+    "german": "VSync",
+    "french": "VSync",
+    "italian": "VSync",
+    "spanish": "VSync",
+    "polish": "VSync",
+    "russian": "VSync"
+  },
+  "EAX": {
+    "english": "EAX environmental audio",
+    "german": "EAX-Raumklang",
+    "french": "Effets EAX",
+    "italian": "Audio ambientale EAX",
+    "spanish": "Audio ambiental EAX",
+    "polish": "Dźwięk przestrzenny EAX",
+    "russian": "Объёмный звук EAX"
+  },
+  "SOUND_PROVIDER": {
+    "english": "Active 3D sound",
+    "german": "Aktiver 3D-Sound",
+    "french": "Son 3D actif",
+    "italian": "Audio 3D attivo",
+    "spanish": "Sonido 3D activo",
+    "polish": "Aktywny dźwięk 3D",
+    "russian": "Активный 3D-звук"
+  },
+  "DSOAL": {
+    "english": "DirectSound emulation",
+    "german": "DirectSound-Emulation",
+    "french": "Émulation DirectSound",
+    "italian": "Emulazione DirectSound",
+    "spanish": "Emulación DirectSound",
+    "polish": "Emulacja DirectSound",
+    "russian": "Эмуляция DirectSound"
+  },
+  "HRTF": {
+    "english": "Headphone surround (HRTF)",
+    "german": "Kopfhörer-Surround (HRTF)",
+    "french": "Surround casque (HRTF)",
+    "italian": "Surround cuffie (HRTF)",
+    "spanish": "Auriculares 3D (HRTF)",
+    "polish": "Słuchawki 3D (HRTF)",
+    "russian": "3D в наушниках (HRTF)"
+  },
+  "AUDIO_HINT": {
+    "english": "EAX requires DSOAL. EAX: 'Apply'.",
+    "german": "EAX benötigt DSOAL. EAX: 'Übernehmen'.",
+    "french": "EAX nécessite DSOAL. EAX : 'Appliquer'.",
+    "italian": "EAX richiede DSOAL. EAX: 'Applica'.",
+    "spanish": "EAX requiere DSOAL. EAX: 'Aplicar'.",
+    "polish": "EAX wymaga DSOAL. EAX: 'Zastosuj'.",
+    "russian": "EAX требует DSOAL. EAX: «Применить»."
+  },
+  "AUDIO_HINT2": {
+    "english": "DSOAL and HRTF: restart the game.",
+    "german": "DSOAL und HRTF: Spiel neu starten.",
+    "french": "DSOAL et HRTF : relancez le jeu.",
+    "italian": "DSOAL e HRTF: riavvia il gioco.",
+    "spanish": "DSOAL y HRTF: reinicia el juego.",
+    "polish": "DSOAL i HRTF: uruchom grę ponownie.",
+    "russian": "DSOAL и HRTF: перезапустите игру."
+  },
+  "PAD_ENABLE": {
+    "english": "Gamepad support",
+    "german": "Controller-Unterstützung",
+    "french": "Prise en charge manette",
+    "italian": "Supporto controller",
+    "spanish": "Soporte de mando",
+    "polish": "Obsługa kontrolera",
+    "russian": "Поддержка геймпада"
+  },
+  "PAD_ACTIVE": {
+    "english": "Active controller",
+    "german": "Aktiver Controller",
+    "french": "Manette active",
+    "italian": "Controller attivo",
+    "spanish": "Mando activo",
+    "polish": "Aktywny kontroler",
+    "russian": "Активный геймпад"
+  },
+  "PAD_SENS": {
+    "english": "Look sensitivity",
+    "german": "Blick-Empfindlichkeit",
+    "french": "Sensibilité visée",
+    "italian": "Sensibilità visuale",
+    "spanish": "Sensibilidad de cámara",
+    "polish": "Czułość obrotu",
+    "russian": "Скорость обзора"
+  },
+  "PAD_INVERT": {
+    "english": "Invert look",
+    "german": "Y-Achse invertieren",
+    "french": "Inverser l'axe Y",
+    "italian": "Inverti asse Y",
+    "spanish": "Invertir eje Y",
+    "polish": "Odwróć oś Y",
+    "russian": "Инвертировать ось Y"
+  },
+  "PAD_DEADZONE": {
+    "english": "Stick deadzone",
+    "german": "Stick-Totzone",
+    "french": "Zone morte",
+    "italian": "Zona morta",
+    "spanish": "Zona muerta",
+    "polish": "Martwa strefa",
+    "russian": "Мёртвая зона"
+  },
+  "PAD_HOLD_ADS": {
+    "english": "Hold to aim",
+    "german": "Zielen halten",
+    "french": "Maintenir pour viser",
+    "italian": "Tieni per mirare",
+    "spanish": "Mantener para apuntar",
+    "polish": "Przytrzymaj, aby celować",
+    "russian": "Прицел удержанием"
+  },
+  "PAD_RUMBLE": {
+    "english": "Vibration",
+    "german": "Vibration",
+    "french": "Vibrations",
+    "italian": "Vibrazione",
+    "spanish": "Vibración",
+    "polish": "Wibracje",
+    "russian": "Вибрация"
+  },
+  "PAD_GYRO": {
+    "english": "Gyro aiming",
+    "german": "Gyro-Zielen",
+    "french": "Visée gyroscopique",
+    "italian": "Mira giroscopica",
+    "spanish": "Apuntado giroscópico",
+    "polish": "Celowanie żyroskopem",
+    "russian": "Гироприцеливание"
+  },
+  "GYRO_ALWAYS": {
+    "english": "Always",
+    "german": "Immer",
+    "french": "Toujours",
+    "italian": "Sempre",
+    "spanish": "Siempre",
+    "polish": "Zawsze",
+    "russian": "Всегда"
+  },
+  "GYRO_ADS": {
+    "english": "While aiming",
+    "german": "Beim Zielen",
+    "french": "En visant",
+    "italian": "Mirando",
+    "spanish": "Al apuntar",
+    "polish": "Podczas celowania",
+    "russian": "При прицеливании"
+  },
+  "PAD_GYRO_SENS": {
+    "english": "Gyro sensitivity",
+    "german": "Gyro-Empfindlichkeit",
+    "french": "Sensibilité gyro",
+    "italian": "Sensibilità giro",
+    "spanish": "Sensibilidad giro",
+    "polish": "Czułość żyroskopu",
+    "russian": "Чувствительность гиро"
+  },
+  "PAD_DEFAULTS": {
+    "english": "Restore default controller layout",
+    "german": "Standardbelegung wiederherstellen",
+    "french": "Configuration manette par défaut",
+    "italian": "Ripristina layout predefinito",
+    "spanish": "Restaurar diseño predeterminado",
+    "polish": "Przywróć domyślny układ",
+    "russian": "Раскладка по умолчанию"
+  },
+  "DPAD_UP": {
+    "english": "D-Pad Up",
+    "german": "Steuerkreuz oben",
+    "french": "Croix haut",
+    "italian": "Croce su",
+    "spanish": "Cruceta arriba",
+    "polish": "Krzyżak w górę",
+    "russian": "Крестовина вверх"
+  },
+  "DPAD_DOWN": {
+    "english": "D-Pad Down",
+    "german": "Steuerkreuz unten",
+    "french": "Croix bas",
+    "italian": "Croce giù",
+    "spanish": "Cruceta abajo",
+    "polish": "Krzyżak w dół",
+    "russian": "Крестовина вниз"
+  },
+  "DPAD_LEFT": {
+    "english": "D-Pad Left",
+    "german": "Steuerkreuz links",
+    "french": "Croix gauche",
+    "italian": "Croce sinistra",
+    "spanish": "Cruceta izquierda",
+    "polish": "Krzyżak w lewo",
+    "russian": "Крестовина влево"
+  },
+  "DPAD_RIGHT": {
+    "english": "D-Pad Right",
+    "german": "Steuerkreuz rechts",
+    "french": "Croix droite",
+    "italian": "Croce destra",
+    "spanish": "Cruceta derecha",
+    "polish": "Krzyżak w prawo",
+    "russian": "Крестовина вправо"
+  },
+  "PS_CROSS": {
+    "english": "Cross",
+    "german": "Kreuz",
+    "french": "Croix",
+    "italian": "Croce",
+    "spanish": "Equis",
+    "polish": "Krzyżyk",
+    "russian": "Крест"
+  },
+  "PS_CIRCLE": {
+    "english": "Circle",
+    "german": "Kreis",
+    "french": "Rond",
+    "italian": "Cerchio",
+    "spanish": "Círculo",
+    "polish": "Kółko",
+    "russian": "Круг"
+  },
+  "PS_SQUARE": {
+    "english": "Square",
+    "german": "Quadrat",
+    "french": "Carré",
+    "italian": "Quadrato",
+    "spanish": "Cuadrado",
+    "polish": "Kwadrat",
+    "russian": "Квадрат"
+  },
+  "PS_TRIANGLE": {
+    "english": "Triangle",
+    "german": "Dreieck",
+    "french": "Triangle",
+    "italian": "Triangolo",
+    "spanish": "Triángulo",
+    "polish": "Trójkąt",
+    "russian": "Треугольник"
+  },
+  "PAD_GLYPHS": {
+    "english": "Button prompts",
+    "german": "Tastensymbole",
+    "french": "Icônes des touches",
+    "italian": "Icone tasti",
+    "spanish": "Iconos de botones",
+    "polish": "Ikony przycisków",
+    "russian": "Значки кнопок"
+  },
+  "GLYPH_AUTO": {
+    "english": "Automatic",
+    "german": "Automatisch",
+    "french": "Automatique",
+    "italian": "Automatico",
+    "spanish": "Automático",
+    "polish": "Automatycznie",
+    "russian": "Авто"
+  },
+  "PAD_ASSIST": {
+    "english": "Controller assist",
+    "german": "Controller-Hilfe",
+    "french": "Assistance manette",
+    "italian": "Assistenza controller",
+    "spanish": "Asistencia de mando",
+    "polish": "Wsparcie kontrolera",
+    "russian": "Помощь геймпаду"
+  },
+  "ASSIST_LIGHT": {
+    "english": "Light",
+    "german": "Leicht",
+    "french": "Légère",
+    "italian": "Leggera",
+    "spanish": "Ligera",
+    "polish": "Lekkie",
+    "russian": "Слабая"
+  },
+  "ASSIST_STRONG": {
+    "english": "Strong",
+    "german": "Stark",
+    "french": "Forte",
+    "italian": "Forte",
+    "spanish": "Fuerte",
+    "polish": "Silne",
+    "russian": "Сильная"
+  },
+  "OSK_SPACE": {
+    "english": "Space",
+    "german": "Leerzeichen",
+    "french": "Espace",
+    "italian": "Spazio",
+    "spanish": "Espacio",
+    "polish": "Spacja",
+    "russian": "Пробел"
+  },
+  "OSK_DONE": {
+    "english": "Done",
+    "german": "Fertig",
+    "french": "Terminé",
+    "italian": "Fatto",
+    "spanish": "Listo",
+    "polish": "Gotowe",
+    "russian": "Готово"
+  },
+  "OSK_TYPE": {
+    "english": "Type",
+    "german": "Eingabe",
+    "french": "Saisir",
+    "italian": "Digita",
+    "spanish": "Escribir",
+    "polish": "Wpisz",
+    "russian": "Ввод"
+  },
+  "OSK_DELETE": {
+    "english": "Delete",
+    "german": "Löschen",
+    "french": "Effacer",
+    "italian": "Cancella",
+    "spanish": "Borrar",
+    "polish": "Usuń",
+    "russian": "Стереть"
+  },
+  "OSK_SHIFT": {
+    "english": "Shift",
+    "german": "Groß/klein",
+    "french": "Maj.",
+    "italian": "Maiusc.",
+    "spanish": "Mayús.",
+    "polish": "Shift",
+    "russian": "Регистр"
+  },
+  "OSK_CURSOR": {
+    "english": "Cursor",
+    "german": "Cursor",
+    "french": "Curseur",
+    "italian": "Cursore",
+    "spanish": "Cursor",
+    "polish": "Kursor",
+    "russian": "Курсор"
+  },
+  "OSK_CANCEL": {
+    "english": "Cancel",
+    "german": "Abbrechen",
+    "french": "Annuler",
+    "italian": "Annulla",
+    "spanish": "Cancelar",
+    "polish": "Anuluj",
+    "russian": "Отмена"
+  },
+  "FB_STICK_LAYOUT": {
+    "english": "Stick Layout",
+    "german": "Stick-Belegung",
+    "french": "Disposition des sticks",
+    "italian": "Configurazione levette",
+    "spanish": "Configuración de sticks",
+    "polish": "Układ gałek",
+    "russian": "Схема стиков"
+  },
+  "FB_BUTTON_LAYOUT": {
+    "english": "Button Layout",
+    "german": "Controller-Belegung",
+    "french": "Disposition des boutons",
+    "italian": "Configurazione tasti",
+    "spanish": "Configuración de botones",
+    "polish": "Układ przycisków",
+    "russian": "Схема кнопок"
+  },
+  "FB_SOUTHPAW": {
+    "english": "Southpaw",
+    "german": "Linkshänder",
+    "french": "Gaucher",
+    "italian": "Mancino",
+    "spanish": "Zurdo",
+    "polish": "Leworęczny",
+    "russian": "Левша"
+  },
+  "FB_LEGACY": {
+    "english": "Legacy",
+    "german": "Vorgänger",
+    "french": "Classique",
+    "italian": "Classico",
+    "spanish": "Clásico",
+    "polish": "Klasyczny",
+    "russian": "Классика"
+  },
+  "FB_LEGACY_SOUTHPAW": {
+    "english": "Legacy Southpaw",
+    "german": "Vorgänger - Linkshänder",
+    "french": "Classique gaucher",
+    "italian": "Classico mancino",
+    "spanish": "Clásico zurdo",
+    "polish": "Klasyczny leworęczny",
+    "russian": "Классика (левша)"
+  },
+  "FB_FINEST_HOUR": {
+    "english": "Finest Hour",
+    "german": "Finest Hour",
+    "french": "Finest Hour",
+    "italian": "Finest Hour",
+    "spanish": "Finest Hour",
+    "polish": "Finest Hour",
+    "russian": "Finest Hour"
+  },
+  "PRESS_TO_START": {
+    "english": "Press %s to Start the Mission",
+    "german": "%s drücken zum Starten",
+    "french": "Appuyez sur %s pour commencer la mission",
+    "italian": "Premi %s per iniziare la missione",
+    "spanish": "Pulsa %s para empezar la misión",
+    "polish": "Naciśnij %s, aby rozpocząć misję",
+    "russian": "Нажмите %s, чтобы начать задание"
+  },
+  "PRESS_TO_CONTINUE": {
+    "english": "Press %s to Continue",
+    "german": "%s drücken zum Fortsetzen",
+    "french": "Appuyez sur %s pour continuer",
+    "italian": "Premi %s per continuare",
+    "spanish": "Pulsa %s para continuar",
+    "polish": "Naciśnij %s, aby kontynuować",
+    "russian": "Нажмите %s, чтобы продолжить"
+  },
+  "PAD_ADS_SENS": {
+    "english": "Aiming sensitivity",
+    "german": "Zielen-Empfindlichkeit",
+    "french": "Sensibilité en visée",
+    "italian": "Sensibilità mirino",
+    "spanish": "Sensibilidad al apuntar",
+    "polish": "Czułość celowania",
+    "russian": "Чувствительность прицеливания"
+  },
+  "GRAPHICS": {
+    "english": "Graphics",
+    "german": "Grafik",
+    "french": "Graphismes",
+    "italian": "Grafica",
+    "spanish": "Gráficos",
+    "polish": "Grafika",
+    "russian": "Графика"
+  },
+  "GFX_OVERRIDE": {
+    "english": "Override graphics quality",
+    "german": "Grafikqualität überschreiben",
+    "french": "Remplacer la qualité graphique",
+    "italian": "Sovrascrivi qualità grafica",
+    "spanish": "Sustituir calidad gráfica",
+    "polish": "Zastąp jakość grafiki",
+    "russian": "Заменить качество графики"
+  },
+  "GFX_PRESET": {
+    "english": "Preset",
+    "german": "Voreinstellung",
+    "french": "Préréglage",
+    "italian": "Preimpostazione",
+    "spanish": "Preajuste",
+    "polish": "Ustawienie",
+    "russian": "Профиль"
+  },
+  "GFX_ORIGINAL": {
+    "english": "Original",
+    "german": "Original",
+    "french": "Original",
+    "italian": "Originale",
+    "spanish": "Original",
+    "polish": "Oryginalne",
+    "russian": "Оригинал"
+  },
+  "GFX_HIGH": {
+    "english": "High",
+    "german": "Hoch",
+    "french": "Élevé",
+    "italian": "Alto",
+    "spanish": "Alto",
+    "polish": "Wysokie",
+    "russian": "Высокое"
+  },
+  "GFX_MAXIMUM": {
+    "english": "Maximum",
+    "german": "Maximum",
+    "french": "Maximum",
+    "italian": "Massimo",
+    "spanish": "Máximo",
+    "polish": "Maksymalne",
+    "russian": "Максимум"
+  },
+  "GFX_HINT": {
+    "english": "Original: the game's menu options at maximum.",
+    "german": "Original: Optionen des Spielmenüs auf Maximum.",
+    "french": "Original : options du jeu au maximum.",
+    "italian": "Originale: opzioni del gioco al massimo.",
+    "spanish": "Original: opciones del juego al máximo.",
+    "polish": "Oryginalne: opcje gry na maksimum.",
+    "russian": "Оригинал: настройки игры на максимуме."
+  },
+  "GFX_HINT2": {
+    "english": "High / Maximum: beyond that (16x AF, 8x MSAA).",
+    "german": "Hoch / Maximum: darüber hinaus (16x AF, 8x MSAA).",
+    "french": "Élevé / Maximum : au-delà (AF 16x, MSAA 8x).",
+    "italian": "Alto / Massimo: oltre (AF 16x, MSAA 8x).",
+    "spanish": "Alto / Máximo: aún más (AF 16x, MSAA 8x).",
+    "polish": "Wysokie / Maks.: jeszcze więcej (AF 16x, MSAA 8x).",
+    "russian": "Высокое / Максимум: ещё выше (AF 16x, MSAA 8x)."
+  },
+  "GFX_HINT3": {
+    "english": "Off: the game's graphics menu applies.",
+    "german": "Aus: Es gilt das Grafikmenü des Spiels.",
+    "french": "Désactivé : le menu graphique du jeu s'applique.",
+    "italian": "Disattivato: vale il menu grafico del gioco.",
+    "spanish": "Desactivado: se aplica el menú gráfico del juego.",
+    "polish": "Wył.: obowiązuje menu grafiki gry.",
+    "russian": "Выкл.: действует меню графики игры."
+  },
+  "GFX_LOCKED": {
+    "english": "Greyed out: set by Modern Options > Graphics",
+    "german": "Ausgegraut: gesteuert über Modernisierung > Grafik",
+    "french": "Grisé : réglé par Options modernes > Graphismes",
+    "italian": "In grigio: gestito da Opzioni moderne > Grafica",
+    "spanish": "En gris: lo controla Opciones modernas > Gráficos",
+    "polish": "Wyszarzone: ustawia Nowoczesne > Grafika",
+    "russian": "Серым: задаётся в «Модернизация > Графика»"
+  }
+}
